@@ -20,10 +20,15 @@ use App\Http\Controllers\Admin\PlacementController as AdminPlacementController;
 use App\Http\Controllers\Admin\QuickLeadController as AdminQuickLeadController;
 use App\Http\Controllers\Admin\SeoSettingController as AdminSeoSettingController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
+use App\Http\Controllers\Admin\SitemapController as AdminSitemapController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
+
+// Public Sitemap XML
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.xml');
 
 // Public Front-End Page Routes
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -131,6 +136,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Site SEO Management
         Route::resource('seo', AdminSeoSettingController::class)->except(['show']);
+
+        // Sitemap Management
+        Route::post('/sitemap/sync', [AdminSitemapController::class, 'sync'])->name('sitemap.sync');
+        Route::post('/sitemap/xml', [AdminSitemapController::class, 'updateXml'])->name('sitemap.updateXml');
+        Route::post('/sitemap/{sitemap}/toggle', [AdminSitemapController::class, 'toggle'])->name('sitemap.toggle');
+        Route::resource('sitemap', AdminSitemapController::class)->except(['show']);
 
         // Quick Leads & Global Popup Leads Management
         Route::get('/quick-leads', [AdminQuickLeadController::class, 'index'])->name('quick-leads.index');

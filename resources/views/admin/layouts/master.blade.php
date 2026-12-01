@@ -439,6 +439,11 @@
                 </a>
             </li>
             <li class="nav-item">
+                <a href="{{ route('admin.sitemap.index') }}" class="nav-link {{ request()->routeIs('admin.sitemap.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-sitemap text-warning"></i> Sitemap Manager
+                </a>
+            </li>
+            <li class="nav-item">
                 <a href="{{ route('admin.settings.index') }}" class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
                     <i class="fa-solid fa-sliders"></i> Global Settings
                 </a>
