@@ -171,25 +171,14 @@
     </div>
 </section>
 
-<section class="queries-final-section">
-    <div class="container queries-flex">
-        <div class="queries-left">
-            <h2>
-                {{ $settings['queries_title_line1'] ?? 'If You Have any Queries' }}
-                <span class="text-green">{{ $settings['queries_title_highlight'] ?? 'Feel Free To Ask !' }}</span>
-            </h2>
-        </div>
-        <div class="queries-right">
-            <div class="ask-card">
-                <h3>{{ $settings['queries_card_title'] ?? 'Ask Question' }}</h3>
-                <p>{{ $settings['queries_card_subtitle'] ?? 'If you have Any Queries Feel Free To ask !' }}</p>
-                <div class="input-wrapper">
-                    <input type="text" placeholder="{{ $settings['queries_placeholder'] ?? 'Type............' }}" />
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+@include('partials.ask-question-section', [
+    'pageScope'        => 'home',
+    'headingLine1'     => $settings['queries_title_line1'] ?? 'If You Have any Queries',
+    'headingHighlight' => $settings['queries_title_highlight'] ?? 'Feel Free To Ask !',
+    'cardTitle'        => $settings['queries_card_title'] ?? 'Ask Question',
+    'cardSubtitle'     => $settings['queries_card_subtitle'] ?? 'If you have Any Queries Feel Free To ask !',
+    'placeholder'      => $settings['queries_placeholder'] ?? 'What we do ...',
+])
 
 <section class="education-feature-section">
     <div class="container">

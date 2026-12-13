@@ -52,5 +52,9 @@
                 </div>
             </div>
         </div>
+
+        <div class="footer-bottom">
+            <p>Copyright &copy; {{ date('Y') }} Developed by <span>Roy Infinity Edge Consulting</span></p>
+        </div>
     </div>
 </footer>

@@ -1216,6 +1216,25 @@ a.social-icon {
   text-align: center;
 }
 
+.footer-bottom {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.2px;
+}
+
+.footer-bottom p span {
+  color: #b9ff66;
+  font-weight: 600;
+}
+
 /* Animations */
 @keyframes float {
   0% {

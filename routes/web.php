@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\AboutController as AdminAboutController;
+use App\Http\Controllers\Admin\AskQuestionController as AdminAskQuestionController;
+use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\BlogCategoryController as AdminBlogCategoryController;
 use App\Http\Controllers\Admin\BlogPostController as AdminBlogPostController;
 use App\Http\Controllers\Admin\ClientController as AdminClientController;
@@ -54,6 +55,10 @@ Route::post('/edge-network/submit', [PageController::class, 'submitEdgeNetwork']
 
 // Global Popup Quick Lead Submission
 Route::post('/quick-lead/submit', [PageController::class, 'submitQuickLead'])->name('quick-lead.submit');
+
+// Ask Question Widget Tracking & Unanswered Query Submission
+Route::post('/ask-questions/{askQuestion}/view', [PageController::class, 'trackAskQuestionView'])->name('ask-questions.view');
+Route::post('/ask-questions/submit-query', [PageController::class, 'submitAskQuestionQuery'])->name('ask-questions.submitQuery');
 
 
 // Admin Authentication Routes
@@ -142,6 +147,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/sitemap/xml', [AdminSitemapController::class, 'updateXml'])->name('sitemap.updateXml');
         Route::post('/sitemap/{sitemap}/toggle', [AdminSitemapController::class, 'toggle'])->name('sitemap.toggle');
         Route::resource('sitemap', AdminSitemapController::class)->except(['show']);
+
+        // Ask Question (Q&A / FAQ) Management
+        Route::get('/ask-questions/template', [AdminAskQuestionController::class, 'downloadTemplate'])->name('ask-questions.template');
+        Route::post('/ask-questions/import', [AdminAskQuestionController::class, 'importCsv'])->name('ask-questions.import');
+        Route::post('/ask-questions/{askQuestion}/toggle', [AdminAskQuestionController::class, 'toggle'])->name('ask-questions.toggle');
+        Route::resource('ask-questions', AdminAskQuestionController::class)->except(['show']);
 
         // Quick Leads & Global Popup Leads Management
         Route::get('/quick-leads', [AdminQuickLeadController::class, 'index'])->name('quick-leads.index');

@@ -178,24 +178,12 @@
 </section>
 
 {{-- Queries & CTA Sections --}}
-<section class="queries-final-section">
-    <div class="container queries-flex">
-        <div class="queries-left">
-            <h2>
-                {{ $settings['edu_queries_heading'] ?? 'If You Have any Queries Feel Free To Ask !' }}
-            </h2>
-        </div>
-        <div class="queries-right">
-            <div class="ask-card">
-                <h3>{{ $settings['edu_queries_cta_text'] ?? 'Ask Question' }}</h3>
-                <p>{{ $settings['edu_queries_sub_text'] ?? 'If you have Any Queries Feel Free To ask !' }}</p>
-                <div class="input-wrapper">
-                    <input type="text" placeholder="Type............" />
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+@include('partials.ask-question-section', [
+    'pageScope'    => 'jobs',
+    'fullHeading'  => $settings['edu_queries_heading'] ?? 'If You Have any Queries Feel Free To Ask !',
+    'cardTitle'    => $settings['edu_queries_cta_text'] ?? 'Ask Question',
+    'cardSubtitle' => $settings['edu_queries_sub_text'] ?? 'If you have Any Queries Feel Free To ask !',
+])
 
 <section class="cta-banner-section" data-aos="zoom-in">
     <div class="container">

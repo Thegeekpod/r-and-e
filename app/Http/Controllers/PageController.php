@@ -537,5 +537,50 @@ class PageController extends Controller
 
         return redirect()->back()->with('quick_lead_success', $successMsg);
     }
+
+    /**
+     * Track view count when a visitor opens an FAQ answer.
+     */
+    public function trackAskQuestionView(\App\Models\AskQuestion $askQuestion)
+    {
+        if ($askQuestion->is_active) {
+            $askQuestion->increment('views_count');
+        }
+
+        return response()->json(['success' => true]);
+    }
+
+    /**
+     * Submit an unanswered visitor question directly to Quick Leads.
+     */
+    public function submitAskQuestionQuery(Request $request)
+    {
+        $validated = $request->validate([
+            'name'        => 'required|string|max:255',
+            'email'       => 'required|email|max:255',
+            'phone'       => 'nullable|string|max:50',
+            'question'    => 'required|string|max:3000',
+            'source_url'  => 'nullable|string|max:500',
+            'source_page' => 'nullable|string|max:255',
+        ]);
+
+        $lead = \App\Models\QuickLead::create([
+            'name'        => $validated['name'],
+            'email'       => $validated['email'],
+            'phone'       => $validated['phone'] ?? null,
+            'service'     => 'Ask Question Widget',
+            'message'     => $validated['question'],
+            'source_url'  => $validated['source_url'] ?? $request->header('referer') ?? url()->previous(),
+            'source_page' => $validated['source_page'] ?? 'Ask Question Widget',
+            'ip_address'  => $request->ip(),
+            'is_read'     => false,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Thank you! Your question has been sent to our team. We will get back to you shortly.',
+            'lead_id' => $lead->id,
+        ]);
+    }
 }
 

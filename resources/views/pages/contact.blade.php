@@ -214,23 +214,11 @@
 </section>
 
 <!-- Queries Section -->
-<section class="queries-final-section">
-    <div class="container queries-flex">
-        <div class="queries-left">
-            <h2>
-                {{ $settings['contact_queries_heading'] ?? 'If You Have any Queries' }}
-                <span class="text-green">{{ $settings['contact_queries_highlight'] ?? 'Feel Free To Ask !' }}</span>
-            </h2>
-        </div>
-        <div class="queries-right">
-            <div class="ask-card">
-                <h3>{{ $settings['contact_queries_card_title'] ?? 'Ask Question' }}</h3>
-                <p>{{ $settings['contact_queries_card_subtitle'] ?? 'If you have Any Queries Feel Free To ask !' }}</p>
-                <div class="input-wrapper">
-                    <input type="text" placeholder="Type............" />
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+@include('partials.ask-question-section', [
+    'pageScope'        => 'contact',
+    'headingLine1'     => $settings['contact_queries_heading'] ?? 'If You Have any Queries',
+    'headingHighlight' => $settings['contact_queries_highlight'] ?? 'Feel Free To Ask !',
+    'cardTitle'        => $settings['contact_queries_card_title'] ?? 'Ask Question',
+    'cardSubtitle'     => $settings['contact_queries_card_subtitle'] ?? 'If you have Any Queries Feel Free To ask !',
+])
 @endsection

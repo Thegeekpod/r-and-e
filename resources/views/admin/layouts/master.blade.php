@@ -426,6 +426,11 @@
                     @endif
                 </a>
             </li>
+            <li class="nav-item">
+                <a href="{{ route('admin.ask-questions.index') }}" class="nav-link {{ request()->routeIs('admin.ask-questions.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-circle-question text-info"></i> Questions &amp; Answers
+                </a>
+            </li>
 
             <li class="nav-header">Site Configuration</li>
             <li class="nav-item">
