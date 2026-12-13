@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\HomeController as AdminHomeController;
 use App\Http\Controllers\Admin\JobApplicationController as AdminJobApplicationController;
 use App\Http\Controllers\Admin\JobCategoryController as AdminJobCategoryController;
 use App\Http\Controllers\Admin\JobPostingController as AdminJobPostingController;
+use App\Http\Controllers\Admin\LegalContentController as AdminLegalContentController;
 use App\Http\Controllers\Admin\PageStatusController as AdminPageStatusController;
 use App\Http\Controllers\Admin\PlacementController as AdminPlacementController;
 use App\Http\Controllers\Admin\QuickLeadController as AdminQuickLeadController;
@@ -49,6 +50,10 @@ Route::get('/blog/{slug}', [PageController::class, 'showBlogPost'])->name('blog.
 
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [PageController::class, 'storeContact'])->name('contact.store');
+
+// Legal / Licence Pages
+Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('privacy-policy');
+Route::get('/copyright', [PageController::class, 'copyright'])->name('copyright');
 
 // EDGE Accounts Network Form Submissions
 Route::post('/edge-network/submit', [PageController::class, 'submitEdgeNetwork'])->name('edge-network.submit');
@@ -104,6 +109,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Contact Us Page Content Editor
         Route::get('/contact-content', [AdminContactContentController::class, 'index'])->name('contact-content.index');
         Route::post('/contact-content', [AdminContactContentController::class, 'update'])->name('contact-content.update');
+
+        // Privacy Policy & Copyright Pages Content Editor
+        Route::get('/legal-content', [AdminLegalContentController::class, 'index'])->name('legal-content.index');
+        Route::post('/legal-content', [AdminLegalContentController::class, 'update'])->name('legal-content.update');
 
 
         // Job Postings Management

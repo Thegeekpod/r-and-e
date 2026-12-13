@@ -582,5 +582,39 @@ class PageController extends Controller
             'lead_id' => $lead->id,
         ]);
     }
+
+    public function privacyPolicy()
+    {
+        $settings = SiteSetting::all()->pluck('value', 'key');
+
+        return view('pages.legal', [
+            'settings'    => $settings,
+            'pageKey'     => 'privacy',
+            'badge'       => 'Legal & Privacy',
+            'title'       => $settings['legal_privacy_title'] ?? 'Privacy Policy',
+            'subtitle'    => $settings['legal_privacy_subtitle'] ?? 'How Roy Infinity Edge Consulting collects, uses, and protects your personal information.',
+            'lastUpdated' => $settings['legal_privacy_updated'] ?? 'December 2026',
+            'content'     => !empty($settings['legal_privacy_content'])
+                ? $settings['legal_privacy_content']
+                : \App\Http\Controllers\Admin\LegalContentController::defaultPrivacyContent(),
+        ]);
+    }
+
+    public function copyright()
+    {
+        $settings = SiteSetting::all()->pluck('value', 'key');
+
+        return view('pages.legal', [
+            'settings'    => $settings,
+            'pageKey'     => 'copyright',
+            'badge'       => 'Licence & Ownership',
+            'title'       => $settings['legal_copyright_title'] ?? 'Copyright & Intellectual Property',
+            'subtitle'    => $settings['legal_copyright_subtitle'] ?? 'Ownership, permitted use, and intellectual property notices for Roy Infinity Edge Consulting.',
+            'lastUpdated' => $settings['legal_copyright_updated'] ?? 'December 2026',
+            'content'     => !empty($settings['legal_copyright_content'])
+                ? $settings['legal_copyright_content']
+                : \App\Http\Controllers\Admin\LegalContentController::defaultCopyrightContent(),
+        ]);
+    }
 }
 

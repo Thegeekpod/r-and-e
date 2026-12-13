@@ -788,6 +788,15 @@ body {
 
     .clients-marquee-wrapper {
         padding: 10px 0 25px;
+        gap: 12px;
+    }
+
+    .clients-marquee-row {
+        padding: 4px 0;
+    }
+
+    .clients-marquee-track {
+        gap: 16px;
     }
 
     .clients-trust-bar {

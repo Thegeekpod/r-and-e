@@ -30,9 +30,8 @@
             <div class="footer-col">
                 <h4>Licence</h4>
                 <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Copyright</a></li>
-                    <li><a href="#">Email Address</a></li>
+                    <li><a href="{{ route('privacy-policy') }}">Privacy Policy</a></li>
+                    <li><a href="{{ route('copyright') }}">Copyright</a></li>
                 </ul>
             </div>
 

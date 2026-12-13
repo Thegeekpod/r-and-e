@@ -381,7 +381,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const btnText = submitBtn.querySelector('.btn-text');
     const btnLoading = submitBtn.querySelector('.btn-loading');
 
-    const delaySeconds = {{ $popupDelay }};
+    let hasTriggeredOnScroll = false;
 
     function showPopup() {
         modal.classList.add('is-visible');
@@ -393,8 +393,26 @@ document.addEventListener('DOMContentLoaded', function() {
         modal.setAttribute('aria-hidden', 'true');
     }
 
-    // Auto-trigger popup after configured seconds delay
-    setTimeout(showPopup, delaySeconds * 1000);
+    function onScrollTrigger() {
+        if (hasTriggeredOnScroll) return;
+
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const scrollThreshold = Math.min(400, Math.max(180, maxScroll * 0.25));
+
+        if (scrollTop >= scrollThreshold) {
+            const askModal = document.getElementById('askQaModal');
+            if (askModal && askModal.classList.contains('is-open')) {
+                return;
+            }
+            hasTriggeredOnScroll = true;
+            window.removeEventListener('scroll', onScrollTrigger);
+            showPopup();
+        }
+    }
+
+    // Trigger popup only after visitor scrolls down the page
+    window.addEventListener('scroll', onScrollTrigger, { passive: true });
 
     // Event listener for close button
     if (closeBtn) {

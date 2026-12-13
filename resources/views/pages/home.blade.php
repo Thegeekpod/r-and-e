@@ -302,21 +302,53 @@
         </div>
     </div>
     
+    @php
+        $clientsList = $clients->values();
+        if ($clientsList->count() > 1) {
+            $row1Clients = $clientsList->filter(fn($c, $idx) => $idx % 2 === 0)->values();
+            $row2Clients = $clientsList->filter(fn($c, $idx) => $idx % 2 === 1)->values();
+        } else {
+            $row1Clients = $clientsList;
+            $row2Clients = $clientsList;
+        }
+    @endphp
+
     <div class="clients-marquee-wrapper" data-aos="fade-up" data-aos-delay="300">
-        <div class="clients-marquee-track">
-            {{-- Loop 4 times to create an ultra-smooth, seamless infinite marquee on all screen sizes --}}
-            @for ($i = 0; $i < 4; $i++)
-                @foreach($clients as $client)
-                    <div class="client-logo-item" title="{{ $client->name }}">
-                        @if($client->logo)
-                            <img src="{{ $client->logo_url }}" alt="{{ $client->name }}" loading="lazy">
-                        @else
-                            <span class="client-logo-text">{{ $client->name }}</span>
-                        @endif
-                    </div>
-                @endforeach
-            @endfor
-        </div>
+        @if($row1Clients->isNotEmpty())
+            <div class="clients-marquee-row">
+                <div class="clients-marquee-track">
+                    @for ($i = 0; $i < 6; $i++)
+                        @foreach($row1Clients as $client)
+                            <div class="client-logo-item" title="{{ $client->name }}">
+                                @if($client->logo)
+                                    <img src="{{ $client->logo_url }}" alt="{{ $client->name }}" loading="lazy">
+                                @else
+                                    <span class="client-logo-text">{{ $client->name }}</span>
+                                @endif
+                            </div>
+                        @endforeach
+                    @endfor
+                </div>
+            </div>
+        @endif
+
+        @if($row2Clients->isNotEmpty())
+            <div class="clients-marquee-row">
+                <div class="clients-marquee-track clients-marquee-track-reverse">
+                    @for ($i = 0; $i < 6; $i++)
+                        @foreach($row2Clients as $client)
+                            <div class="client-logo-item" title="{{ $client->name }}">
+                                @if($client->logo)
+                                    <img src="{{ $client->logo_url }}" alt="{{ $client->name }}" loading="lazy">
+                                @else
+                                    <span class="client-logo-text">{{ $client->name }}</span>
+                                @endif
+                            </div>
+                        @endforeach
+                    @endfor
+                </div>
+            </div>
+        @endif
     </div>
 
     <div class="container">

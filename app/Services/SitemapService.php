@@ -88,6 +88,22 @@ class SitemapService
                 'priority'   => 0.7,
                 'is_active'  => SiteSetting::get('page_contact_status', '1') === '1',
             ],
+            [
+                'url'        => '/privacy-policy',
+                'title'      => 'Privacy Policy',
+                'type'       => 'page',
+                'changefreq' => 'yearly',
+                'priority'   => 0.4,
+                'is_active'  => true,
+            ],
+            [
+                'url'        => '/copyright',
+                'title'      => 'Copyright',
+                'type'       => 'page',
+                'changefreq' => 'yearly',
+                'priority'   => 0.4,
+                'is_active'  => true,
+            ],
         ];
 
         foreach ($staticPages as $page) {

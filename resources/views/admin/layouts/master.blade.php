@@ -352,6 +352,11 @@
                     <i class="fa-solid fa-address-book"></i> Contact Page Content
                 </a>
             </li>
+            <li class="nav-item">
+                <a href="{{ route('admin.legal-content.index') }}" class="nav-link {{ request()->routeIs('admin.legal-content.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-scale-balanced"></i> Privacy &amp; Copyright
+                </a>
+            </li>
 
             <li class="nav-header">Blog & Editorial</li>
             <li class="nav-item">
