@@ -1018,12 +1018,12 @@ img {
   display: flex;
   width: max-content;
   gap: 26px;
-  animation: marquee-scroll 95s linear infinite;
+  animation: marquee-scroll 55s linear infinite;
   align-items: center;
 }
 
 .clients-marquee-track-reverse {
-  animation: marquee-scroll-reverse 95s linear infinite;
+  animation: marquee-scroll-reverse 55s linear infinite;
 }
 
 .clients-marquee-row:hover .clients-marquee-track,
