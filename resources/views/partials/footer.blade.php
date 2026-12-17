@@ -60,19 +60,32 @@
                 </ul>
             </div>
 
+            @php
+                $footerTel = preg_replace('/[^+\d]/', '', (string) $footerPhone);
+                $footerEmail = trim((string) \App\Models\SiteSetting::get('contact_email', 'hey@forestin.com'));
+                $footerAddress = trim((string) \App\Models\SiteSetting::get('contact_address', '2972 Westheimer Rd. Santa Ana, Illinois 85486'));
+                $footerMapUrl = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($footerAddress);
+            @endphp
+
             <div class="footer-col contact-col">
                 <h4>Contact</h4>
                 <div class="contact-item">
-                    <span class="icon"><i class="fa-solid fa-phone"></i></span>
-                    <span>{{ $footerPhone }}</span>
+                    <a href="tel:{{ $footerTel }}" class="contact-link">
+                        <span class="icon"><i class="fa-solid fa-phone"></i></span>
+                        <span>{{ $footerPhone }}</span>
+                    </a>
                 </div>
                 <div class="contact-item">
-                    <span class="icon"><i class="fa-solid fa-envelope"></i></span>
-                    <span>{{ \App\Models\SiteSetting::get('contact_email', 'hey@forestin.com') }}</span>
+                    <a href="mailto:{{ $footerEmail }}" class="contact-link">
+                        <span class="icon"><i class="fa-solid fa-envelope"></i></span>
+                        <span>{{ $footerEmail }}</span>
+                    </a>
                 </div>
                 <div class="contact-item">
-                    <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
-                    <span>{{ \App\Models\SiteSetting::get('contact_address', '2972 Westheimer Rd. Santa Ana, Illinois 85486') }}</span>
+                    <a href="{{ $footerMapUrl }}" class="contact-link" target="_blank" rel="noopener noreferrer">
+                        <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
+                        <span>{{ $footerAddress }}</span>
+                    </a>
                 </div>
             </div>
         </div>

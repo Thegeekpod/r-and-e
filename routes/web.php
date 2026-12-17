@@ -165,6 +165,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('ask-questions', AdminAskQuestionController::class)->except(['show']);
 
         // Footer FAQs Management
+        Route::post('/brochures/chunk-upload', [App\Http\Controllers\Admin\BrochureChunkController::class, 'store'])->name('brochures.chunk');
         Route::post('/faqs/settings', [AdminFaqController::class, 'updateSettings'])->name('faqs.settings');
         Route::get('/faqs/bulk-edit', [AdminFaqController::class, 'bulkEdit'])->name('faqs.bulk-edit');
         Route::post('/faqs/bulk-update', [AdminFaqController::class, 'bulkUpdate'])->name('faqs.bulk-update');
