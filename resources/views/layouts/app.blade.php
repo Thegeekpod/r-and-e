@@ -67,6 +67,8 @@
 
     @include('partials.footer')
 
+    @include('partials.back-to-top')
+
     @include('partials.global-lead-modal')
 
     <!-- AOS Library -->

@@ -161,7 +161,13 @@
                 data-aos-anchor-placement="center-bottom">
                 <h2>{{ $settings['feat_tax_card_title'] ?? 'Where smart taxation meets smarter business growth.' }}</h2>
                 <p>{{ $settings['feat_tax_card_desc'] ?? "We don't just manage taxes — we maximize your potential." }}</p>
-                <a href="{{ $settings['feat_tax_btn_url'] ?? route('finance') }}" class="btn-learn-more">{{ $settings['feat_tax_btn_text'] ?? 'Learn More' }}</a>
+                <div class="hero-card-actions">
+                    <a href="{{ $settings['feat_tax_btn_url'] ?? route('finance') }}" class="btn-learn-more">{{ $settings['feat_tax_btn_text'] ?? 'Learn More' }}</a>
+                    @include('partials.hero-brochure-btn', [
+                        'fileKey' => 'finance_hero_brochure_file',
+                        'textKey' => 'finance_hero_brochure_btn_text',
+                    ])
+                </div>
             </div>
             <div class="taxation-card-image">
                 <img src="{{ \App\Models\SiteSetting::getImageUrl('feat_tax_img_graphics', 'images/man-1-graphics.webp') }}" class="animate" alt="Smart Taxation" />
@@ -196,7 +202,13 @@
                 data-aos-anchor-placement="center-bottom">
                 <h2>{{ $settings['feat_edu_card_title'] ?? 'Choose the right college with us.' }}</h2>
                 <p>{{ $settings['feat_edu_card_desc'] ?? 'Choose smart. Choose the right college.' }}</p>
-                <a href="{{ $settings['feat_edu_btn_url'] ?? route('education') }}" class="btn-learn-more btn-dark-outline">{{ $settings['feat_edu_btn_text'] ?? 'Learn More' }}</a>
+                <div class="hero-card-actions">
+                    <a href="{{ $settings['feat_edu_btn_url'] ?? route('education') }}" class="btn-learn-more btn-dark-outline">{{ $settings['feat_edu_btn_text'] ?? 'Learn More' }}</a>
+                    @include('partials.hero-brochure-btn', [
+                        'fileKey' => 'edu_hero_brochure_file',
+                        'textKey' => 'edu_hero_brochure_btn_text',
+                    ])
+                </div>
             </div>
 
             <div class="brochure-card" data-aos="flip-right" data-aos-delay="800">
@@ -221,7 +233,13 @@
             <div class="taxation-card-content">
                 <h2>{{ $settings['feat_place_card_title'] ?? 'Connecting talent with the right opportunities.' }}</h2>
                 <p>{{ $settings['feat_place_card_desc'] ?? 'Your career starts with the right placement.' }}</p>
-                <a href="{{ $settings['feat_place_btn_url'] ?? '#' }}" class="btn-learn-more">{{ $settings['feat_place_btn_text'] ?? 'Learn More' }}</a>
+                <div class="hero-card-actions">
+                    <a href="{{ $settings['feat_place_btn_url'] ?? '#' }}" class="btn-learn-more">{{ $settings['feat_place_btn_text'] ?? 'Learn More' }}</a>
+                    @include('partials.hero-brochure-btn', [
+                        'fileKey' => 'placement_hero_brochure_file',
+                        'textKey' => 'placement_hero_brochure_btn_text',
+                    ])
+                </div>
             </div>
             <div class="taxation-card-image">
                 <img src="{{ \App\Models\SiteSetting::getImageUrl('feat_place_img_graphics', 'images/man2-graphics.webp') }}" class="animate" alt="" />

@@ -9,9 +9,14 @@
         <h4 class="fw-bold m-0 text-dark">Frequently Asked Questions (FAQs)</h4>
         <p class="text-muted small m-0">Manage FAQs displayed right before the footer across all pages (automatically excluded on blog pages).</p>
     </div>
-    <a href="{{ route('admin.faqs.create') }}" class="btn btn-primary-admin px-4">
-        <i class="fa-solid fa-plus me-1"></i> Add New FAQ
-    </a>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ route('admin.faqs.bulk-edit', request('page_scope') ? ['page_scope' => request('page_scope')] : []) }}" class="btn btn-outline-primary px-3">
+            <i class="fa-solid fa-layer-group me-1"></i> Bulk Edit Multiple
+        </a>
+        <a href="{{ route('admin.faqs.create', request('page_scope') ? ['page_scope' => request('page_scope')] : []) }}" class="btn btn-primary-admin px-4">
+            <i class="fa-solid fa-plus me-1"></i> Add FAQ(s)
+        </a>
+    </div>
 </div>
 
 {{-- Stats Row --}}

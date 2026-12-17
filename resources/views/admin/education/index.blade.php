@@ -85,6 +85,11 @@
                                 value="{{ $settings['edu_hero_brochure_text'] ?? 'To Know More Download Our Brochure' }}">
                         </div>
 
+                        @include('admin.partials.brochure-fields', [
+                            'prefix' => 'edu_hero',
+                            'label' => 'Education Page',
+                        ])
+
                         <div class="col-md-4 mt-3">
                             <label class="form-label">Hero Graphics / Background Image</label>
                             <input type="file" name="edu_hero_img_graphics" class="form-control" accept="image/*">

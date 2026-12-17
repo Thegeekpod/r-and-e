@@ -1,3 +1,28 @@
+@php
+    $footerOverrides = match (true) {
+        request()->routeIs('finance') => [
+            'phone'     => \App\Models\SiteSetting::get('finance_footer_phone', '7872990099'),
+            'instagram' => \App\Models\SiteSetting::get('finance_footer_instagram', 'https://www.instagram.com/royinfinityedge.finance'),
+            'facebook'  => \App\Models\SiteSetting::get('finance_footer_facebook', 'https://www.facebook.com/vriddhiedge'),
+        ],
+        request()->routeIs('education') => [
+            'phone'     => \App\Models\SiteSetting::get('education_footer_phone', '7797990099'),
+            'instagram' => \App\Models\SiteSetting::get('education_footer_instagram', 'https://www.instagram.com/royinfinityedge.education'),
+            'facebook'  => \App\Models\SiteSetting::get('education_footer_facebook', 'https://www.facebook.com/sikshapathik'),
+        ],
+        request()->routeIs('placement') => [
+            'phone'     => \App\Models\SiteSetting::get('placement_footer_phone', '7550990099'),
+            'instagram' => \App\Models\SiteSetting::get('placement_footer_instagram', 'https://www.instagram.com/royinfinityedge.career'),
+            'facebook'  => \App\Models\SiteSetting::get('placement_footer_facebook', 'https://www.facebook.com/royinfinityhiring'),
+        ],
+        default => [],
+    };
+
+    $footerPhone = $footerOverrides['phone'] ?? \App\Models\SiteSetting::get('contact_phone', '(406) 555-0120');
+    $footerFacebook = $footerOverrides['facebook'] ?? \App\Models\SiteSetting::get('social_facebook', '#');
+    $footerInstagram = $footerOverrides['instagram'] ?? \App\Models\SiteSetting::get('social_instagram', '#');
+@endphp
+
 <footer class="main-footer">
     <div class="container">
         <div class="footer-grid">
@@ -7,10 +32,10 @@
                     {{ \App\Models\SiteSetting::get('footer_about', 'We offers a comprehensive suite of digital marketing services that cover all aspects of our online presence. From SEO and social media marketing to content creations and PPC advertising, they have the expertise and resources to handle our diverse marketing needs.') }}
                 </p>
                 <div class="social-links">
-                    <a href="{{ \App\Models\SiteSetting::get('social_facebook', '#') }}" class="social-icon" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="{{ \App\Models\SiteSetting::get('social_twitter', '#') }}" class="social-icon" target="_blank"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="{{ \App\Models\SiteSetting::get('social_linkedin', '#') }}" class="social-icon" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="{{ \App\Models\SiteSetting::get('social_instagram', '#') }}" class="social-icon" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="{{ $footerFacebook }}" class="social-icon" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="{{ \App\Models\SiteSetting::get('social_twitter', '#') }}" class="social-icon" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="{{ \App\Models\SiteSetting::get('social_linkedin', '#') }}" class="social-icon" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="{{ $footerInstagram }}" class="social-icon" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
                 </div>
             </div>
 
@@ -39,7 +64,7 @@
                 <h4>Contact</h4>
                 <div class="contact-item">
                     <span class="icon"><i class="fa-solid fa-phone"></i></span>
-                    <span>{{ \App\Models\SiteSetting::get('contact_phone', '(406) 555-0120') }}</span>
+                    <span>{{ $footerPhone }}</span>
                 </div>
                 <div class="contact-item">
                     <span class="icon"><i class="fa-solid fa-envelope"></i></span>

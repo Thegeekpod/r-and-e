@@ -12,7 +12,13 @@
             <div class="taxation-card-content">
                 <h2>{{ $settings['placement_hero_heading'] ?? 'Connecting talent with the right opportunities.' }}</h2>
                 <p>{{ $settings['placement_hero_subheading'] ?? 'Doctor Recruitment, Hospital Staffing, Healthcare Jobs, and Corporate Placement Support.' }}</p>
-                <a href="{{ $settings['placement_hero_btn_url'] ?? '#contact' }}" class="btn-learn-more">{{ $settings['placement_hero_btn_text'] ?? 'Get In Touch' }}</a>
+                <div class="hero-card-actions">
+                    <a href="{{ $settings['placement_hero_btn_url'] ?? '#contact' }}" class="btn-learn-more">{{ $settings['placement_hero_btn_text'] ?? 'Get In Touch' }}</a>
+                    @include('partials.hero-brochure-btn', [
+                        'fileKey' => 'placement_hero_brochure_file',
+                        'textKey' => 'placement_hero_brochure_btn_text',
+                    ])
+                </div>
             </div>
             <div class="taxation-card-image">
                 <img src="{{ \App\Models\SiteSetting::getImageUrl('placement_hero_img_graphics', 'images/man2-graphics.webp') }}" class="animate" alt="" />

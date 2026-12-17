@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
+use App\Services\BrochureSettingService;
 use Illuminate\Http\Request;
 
 class EducationController extends Controller
@@ -71,9 +72,11 @@ class EducationController extends Controller
             SiteSetting::set('edu_prog_cards', json_encode([]), 'json', 'education');
         }
 
+        $handledBrochureKeys = BrochureSettingService::handle($request, 'edu_hero', 'education', 'education');
+
         // Handle all text / textarea fields
         foreach ($data as $key => $value) {
-            if (!in_array($key, $imageFields) && $key !== 'edu_prog_cards' && $key !== 'edu_prog_cards_submitted') {
+            if (!in_array($key, $imageFields) && !in_array($key, $handledBrochureKeys) && $key !== 'edu_prog_cards' && $key !== 'edu_prog_cards_submitted') {
                 if (is_array($value)) {
                     SiteSetting::set($key, json_encode(array_values($value)), 'json', 'education');
                 } elseif (is_string($value)) {

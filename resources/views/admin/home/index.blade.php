@@ -308,6 +308,9 @@
                         <div class="col-12">
                             <label class="form-label">Card Description</label>
                             <textarea name="feat_tax_card_desc" rows="2" class="form-control">{{ $settings['feat_tax_card_desc'] ?? "We don't just manage taxes — we maximize your potential." }}</textarea>
+                            <div class="form-text text-muted">
+                                <i class="fa-solid fa-file-arrow-down me-1"></i> The Download Brochure button beside Learn More uses the brochure uploaded in <a href="{{ route('admin.finance.index') }}">Finance Page Content</a>.
+                            </div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Floating Graphic Image</label>
@@ -363,6 +366,9 @@
                         <div class="col-12">
                             <label class="form-label">Card Description</label>
                             <textarea name="feat_edu_card_desc" rows="2" class="form-control">{{ $settings['feat_edu_card_desc'] ?? 'Choose smart. Choose the right college.' }}</textarea>
+                            <div class="form-text text-muted">
+                                <i class="fa-solid fa-file-arrow-down me-1"></i> The Download Brochure button beside Learn More uses the brochure uploaded in <a href="{{ route('admin.education.index') }}">Education Page Content</a>.
+                            </div>
                         </div>
                         <div class="col-md-4">
                             <label class="form-label">Brochure Card Text (Lines)</label>
@@ -429,6 +435,9 @@
                         <div class="col-12">
                             <label class="form-label">Card Description</label>
                             <textarea name="feat_place_card_desc" rows="2" class="form-control">{{ $settings['feat_place_card_desc'] ?? 'Your career starts with the right placement.' }}</textarea>
+                            <div class="form-text text-muted">
+                                <i class="fa-solid fa-file-arrow-down me-1"></i> The Download Brochure button beside Learn More uses the brochure uploaded in <a href="{{ route('admin.placement.index') }}">Placement Page Content</a>.
+                            </div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Floating Graphic Image</label>

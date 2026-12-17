@@ -166,6 +166,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Footer FAQs Management
         Route::post('/faqs/settings', [AdminFaqController::class, 'updateSettings'])->name('faqs.settings');
+        Route::get('/faqs/bulk-edit', [AdminFaqController::class, 'bulkEdit'])->name('faqs.bulk-edit');
+        Route::post('/faqs/bulk-update', [AdminFaqController::class, 'bulkUpdate'])->name('faqs.bulk-update');
         Route::post('/faqs/{faq}/toggle', [AdminFaqController::class, 'toggle'])->name('faqs.toggle');
         Route::resource('faqs', AdminFaqController::class)->except(['show']);
 

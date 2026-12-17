@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
+use App\Services\BrochureSettingService;
 use Illuminate\Http\Request;
 
 class FinanceController extends Controller
@@ -52,9 +53,11 @@ class FinanceController extends Controller
             }
         }
 
+        $handledBrochureKeys = BrochureSettingService::handle($request, 'finance_hero', 'finance', 'finance');
+
         // Handle text/textarea inputs
         foreach ($data as $key => $value) {
-            if (!in_array($key, $imageFields) && is_string($value)) {
+            if (!in_array($key, $imageFields) && !in_array($key, $handledBrochureKeys) && is_string($value)) {
                 SiteSetting::set($key, $value, 'text', 'finance');
             }
         }

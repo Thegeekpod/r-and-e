@@ -78,6 +78,11 @@
                             <label class="form-label">Button Link URL</label>
                             <input type="text" name="finance_hero_btn_url" class="form-control" value="{{ $settings['finance_hero_btn_url'] ?? '#services' }}">
                         </div>
+
+                        @include('admin.partials.brochure-fields', [
+                            'prefix' => 'finance_hero',
+                            'label' => 'Finance Page',
+                        ])
                         
                         <div class="col-md-6 mt-4">
                             <label class="form-label">Hero Graphics Background Image</label>

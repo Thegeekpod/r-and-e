@@ -1052,7 +1052,13 @@
                 data-aos-anchor-placement="center-bottom">
                 <h2>{{ $settings['finance_hero_title'] ?? 'Where smart taxation meets smarter business growth.' }}</h2>
                 <p>{{ $settings['finance_hero_subtitle'] ?? "We don't just manage taxes — we maximize your potential." }}</p>
-                <a href="{{ $settings['finance_hero_btn_url'] ?? '#services' }}" class="btn-learn-more">{{ $settings['finance_hero_btn_text'] ?? 'Learn More' }}</a>
+                <div class="hero-card-actions">
+                    <a href="{{ $settings['finance_hero_btn_url'] ?? '#services' }}" class="btn-learn-more">{{ $settings['finance_hero_btn_text'] ?? 'Learn More' }}</a>
+                    @include('partials.hero-brochure-btn', [
+                        'fileKey' => 'finance_hero_brochure_file',
+                        'textKey' => 'finance_hero_brochure_btn_text',
+                    ])
+                </div>
             </div>
             <div class="taxation-card-image">
                 <img src="{{ \App\Models\SiteSetting::getImageUrl('finance_hero_img_graphics', 'images/man-1-graphics.webp') }}" class="animate" alt="Smart Taxation Graphic" />

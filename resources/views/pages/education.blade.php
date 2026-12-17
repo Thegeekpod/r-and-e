@@ -15,7 +15,13 @@
                 data-aos-anchor-placement="center-bottom">
                 <h2>{{ $settings['edu_hero_heading'] ?? 'Choose the right college with us.' }}</h2>
                 <p>{{ $settings['edu_hero_subtitle'] ?? 'Choose smart. Choose the right college.' }}</p>
-                <a href="{{ $settings['edu_hero_btn_url'] ?? '#business-model' }}" class="btn-learn-more btn-dark-outline">{{ $settings['edu_hero_btn_text'] ?? 'Learn More' }}</a>
+                <div class="hero-card-actions">
+                    <a href="{{ $settings['edu_hero_btn_url'] ?? '#business-model' }}" class="btn-learn-more btn-dark-outline">{{ $settings['edu_hero_btn_text'] ?? 'Learn More' }}</a>
+                    @include('partials.hero-brochure-btn', [
+                        'fileKey' => 'edu_hero_brochure_file',
+                        'textKey' => 'edu_hero_brochure_btn_text',
+                    ])
+                </div>
             </div>
 
             <div class="brochure-card" data-aos="flip-right" data-aos-delay="800">

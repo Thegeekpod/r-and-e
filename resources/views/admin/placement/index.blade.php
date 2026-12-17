@@ -77,6 +77,11 @@
                             <input type="text" name="placement_hero_btn_url" class="form-control"
                                 value="{{ $settings['placement_hero_btn_url'] ?? '#contact' }}">
                         </div>
+
+                        @include('admin.partials.brochure-fields', [
+                            'prefix' => 'placement_hero',
+                            'label' => 'Placement Page',
+                        ])
                         <div class="col-md-6 mt-3">
                             <label class="form-label">Hero Background / Graphics Image</label>
                             <input type="file" name="placement_hero_img_graphics" class="form-control" accept="image/*">
