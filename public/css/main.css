@@ -4975,7 +4975,9 @@ section.education-feature-section.bg-light {
 }
 
 .blog-hero-card {
-  background: linear-gradient(80.86deg, #113932 0.88%, #03594A 99.12%);
+  background:
+    linear-gradient(95deg, rgba(12, 41, 36, 0.88) 0%, rgba(12, 41, 36, 0.68) 48%, rgba(12, 41, 36, 0.2) 100%),
+    url('../images/blog-bg.jpeg') center right / cover no-repeat;
   border-radius: 40px;
   display: flex;
   align-items: center;
@@ -6242,6 +6244,9 @@ section.education-feature-section.bg-light {
   .blog-hero-card {
     padding: 30px 20px;
     border-radius: 28px;
+    background:
+      linear-gradient(180deg, rgba(12, 41, 36, 0.84) 0%, rgba(12, 41, 36, 0.72) 100%),
+      url('../images/blog-bg.jpeg') center / cover no-repeat;
   }
 
   .blog-hero-content h1 {

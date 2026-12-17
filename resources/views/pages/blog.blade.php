@@ -28,7 +28,6 @@
                     @endif
                 </p>
             </div>
-            <img src="{{ asset('images/man-1-graphics.webp') }}" class="blog-hero-graphic" alt="Consulting Graphic">
         </div>
     </div>
 </section>
