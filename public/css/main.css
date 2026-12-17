@@ -35,6 +35,7 @@
 
   --font-plus-jakarta: 'Plus Jakarta Sans', sans-serif;
   --font-soliden: 'Soliden Trial', sans-serif;
+  --p-font-size: 18px;
 }
 
 * {
@@ -82,8 +83,8 @@ h3 {
 p {
   font-family: var(--font-plus-jakarta);
   font-weight: 400;
-  font-size: 22px;
-  line-height: 120%;
+  font-size: var(--p-font-size);
+  line-height: 1.65;
   letter-spacing: 0px;
 }
 
@@ -92,7 +93,7 @@ p {
 }
 
 li {
-  font-size: 22px;
+  font-size: 18px;
   margin-bottom: 12px;
   line-height: 1.4;
   font-family: var(--font-plus-jakarta);
@@ -648,7 +649,7 @@ img {
 }
 
 .edu-feature-card-content p {
-  font-size: 22px;
+  font-size: var(--p-font-size);
   margin-bottom: 40px;
   color: #333;
 }
@@ -746,7 +747,7 @@ img {
 }
 
 .ask-card p {
-  font-size: 18px;
+  font-size: var(--p-font-size);
   color: #555;
   margin-bottom: 30px;
 }
@@ -827,6 +828,7 @@ img {
 
 .lime-card {
   background-color: #02594a;
+  color: #fff;
 }
 
 .testimonial-avatar {
@@ -986,7 +988,7 @@ img {
 
 .clients-subtext {
   font-family: var(--font-plus-jakarta);
-  font-size: 17px;
+  font-size: var(--p-font-size);
   color: #556965;
   line-height: 1.6;
   margin: 0 auto;
@@ -1016,12 +1018,12 @@ img {
   display: flex;
   width: max-content;
   gap: 26px;
-  animation: marquee-scroll 45s linear infinite;
+  animation: marquee-scroll 95s linear infinite;
   align-items: center;
 }
 
 .clients-marquee-track-reverse {
-  animation: marquee-scroll-reverse 45s linear infinite;
+  animation: marquee-scroll-reverse 95s linear infinite;
 }
 
 .clients-marquee-row:hover .clients-marquee-track,
@@ -1453,8 +1455,8 @@ button,
 }
 
 .intro-bottom-desc p {
-  font-size: 22px;
-  line-height: 1.3;
+  font-size: var(--p-font-size);
+  line-height: 1.65;
   color: var(--text-black);
 }
 
@@ -1553,7 +1555,7 @@ button,
 }
 
 .service-content ul li {
-  font-size: 20px;
+  font-size: 18px;
   margin-bottom: 15px;
   display: flex;
   align-items: center;
@@ -1721,8 +1723,8 @@ button,
 }
 
 .additional-card p {
-  font-size: 20px;
-  line-height: 1.5;
+  font-size: var(--p-font-size);
+  line-height: 1.65;
   padding: 0;
 }
 
@@ -2095,7 +2097,7 @@ section.education-feature-section.bg-light {
 }
 
 .biz-detail-list li {
-  font-size: 26px;
+  font-size: 20px;
   font-weight: 400;
   color: #030303;
   margin-bottom: 12px;
@@ -2410,8 +2412,8 @@ section.education-feature-section.bg-light {
 }
 
 .student-support-content p {
-  font-size: 22px;
-  line-height: 1.6;
+  font-size: var(--p-font-size);
+  line-height: 1.65;
   color: #000000;
   font-family: var(--font-plus-jakarta);
   margin: 0;
@@ -2605,8 +2607,8 @@ section.education-feature-section.bg-light {
 }
 
 .prog-card-body p {
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: var(--p-font-size);
+  line-height: 1.65;
   color: #6B7280;
   font-family: var(--font-plus-jakarta);
   margin: 0;
@@ -2615,6 +2617,7 @@ section.education-feature-section.bg-light {
 .prog-card-bottom {
   display: flex;
   justify-content: flex-end;
+  display: none;
 }
 
 .prog-arrow-btn {
@@ -2698,7 +2701,7 @@ section.education-feature-section.bg-light {
 }
 
 .why-diff-content p {
-  font-size: 21px;
+  font-size: var(--p-font-size);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.95);
   font-family: var(--font-plus-jakarta);
@@ -2739,7 +2742,7 @@ section.education-feature-section.bg-light {
 }
 
 .why-pathik-note p {
-  font-size: 18px;
+  font-size: var(--p-font-size);
   line-height: 1.65;
   color: #000000;
   font-family: var(--font-plus-jakarta);
@@ -2889,7 +2892,7 @@ section.education-feature-section.bg-light {
 
 /* Why Students Trust Us Section */
 .why-trust-us-section {
-  background-color: #B9FF66;
+  /* background-color: #B9FF66; */
   padding: 85px 0;
   width: 100%;
   margin-top: 50px;
@@ -2932,12 +2935,13 @@ section.education-feature-section.bg-light {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  width: 4%;
 }
 
 .trust-pill-text {
   color: #ffffff;
-  font-size: 22px;
-  font-weight: 600;
+  font-size: 20px;
+  /* font-weight: 600; */
   font-family: var(--font-plus-jakarta);
   line-height: 1.3;
 }
@@ -2980,8 +2984,8 @@ section.education-feature-section.bg-light {
 }
 
 .expertise-content p {
-  font-size: 20px;
-  line-height: 1.6;
+  font-size: var(--p-font-size);
+  line-height: 1.65;
   color: #1a1a1a;
   margin-bottom: 30px;
   font-family: var(--font-plus-jakarta);
@@ -2990,11 +2994,11 @@ section.education-feature-section.bg-light {
 .btn-see-more {
   display: inline-block;
   padding: 12px 42px;
-  border: 1.5px solid #000000;
+  border: 1.5px solid #fefafa;
   border-radius: 50px;
   font-size: 16px;
   font-weight: 600;
-  color: #000000;
+  color: #fcfcfc;
   text-decoration: none;
   font-family: var(--font-plus-jakarta);
   background: transparent;
@@ -3041,11 +3045,11 @@ section.education-feature-section.bg-light {
 }
 
 .contact-hero-subtitle {
-  font-size: 20px;
+  font-size: var(--p-font-size);
   color: #555;
   max-width: 720px;
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 /* 2-Column Balanced Quick Contact Hub */
@@ -3319,7 +3323,7 @@ section.education-feature-section.bg-light {
 
 .contact-form-box .form-intro {
   color: #6B7280;
-  font-size: 16px;
+  font-size: var(--p-font-size);
   margin-bottom: 35px;
 }
 
@@ -3586,7 +3590,7 @@ section.education-feature-section.bg-light {
 .view-jobs-subtitle {
   text-align: center;
   color: #555;
-  font-size: 1rem;
+  font-size: var(--p-font-size);
   margin-bottom: 36px;
 }
 
@@ -3728,9 +3732,9 @@ section.education-feature-section.bg-light {
 }
 
 .job-card-desc {
-  font-size: 16px;
+  font-size: var(--p-font-size);
   color: #333;
-  line-height: 1.6;
+  line-height: 1.65;
   margin: 0;
 }
 
@@ -3763,12 +3767,13 @@ section.education-feature-section.bg-light {
   border: 2px solid #111;
   border-radius: 20px;
   padding: 14px 48px;
-  font-size: 32px;
+  font-size: 20px;
   font-weight: 700;
   color: #030303;
   text-decoration: none;
   background: transparent;
   transition: background 0.2s, color 0.2s;
+  margin-top: 10px;
 }
 
 .jobs-view-more-btn:hover {
@@ -3791,6 +3796,7 @@ section.education-feature-section.bg-light {
       text-align: center;
       margin-bottom: 40px;
       width: 80%;
+      margin: 10px auto 35px;
     }
 
     .trust-pill-item {
@@ -3886,7 +3892,7 @@ section.education-feature-section.bg-light {
 }
 
 .placement-verticals-section .green-services-box {
-  background-color: #7BB30A;
+  background-color: #085145;
   border-radius: 24px;
   padding: 28px 32px;
   margin-top: 10px;
@@ -3898,7 +3904,6 @@ section.education-feature-section.bg-light {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
 }
 
 .placement-verticals-section .green-services-box li {
@@ -4243,8 +4248,8 @@ section.education-feature-section.bg-light {
 }
 
 .job-card-body-text {
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: var(--p-font-size);
+  line-height: 1.75;
   color: #334155;
   font-weight: 400;
 }
@@ -4302,9 +4307,9 @@ section.education-feature-section.bg-light {
 }
 
 .apply-card-subtitle {
-  font-size: 15px;
+  font-size: var(--p-font-size);
   color: #64748b;
-  line-height: 1.6;
+  line-height: 1.65;
   margin: 0 auto 32px;
 }
 
@@ -4569,9 +4574,9 @@ section.education-feature-section.bg-light {
 }
 
 .ab-hero-lead {
-  font-size: 17px;
+  font-size: var(--p-font-size);
   color: rgba(255, 255, 255, 0.88);
-  line-height: 1.75;
+  line-height: 1.7;
   max-width: 780px;
   margin: 0 auto 36px;
   font-family: var(--font-plus-jakarta, sans-serif);
@@ -4712,9 +4717,9 @@ section.education-feature-section.bg-light {
 }
 
 .ab-body-text p {
-  font-size: 16px;
+  font-size: var(--p-font-size);
   color: #475569;
-  line-height: 1.8;
+  line-height: 1.75;
   margin-bottom: 18px;
   font-family: var(--font-plus-jakarta, sans-serif);
 }
@@ -4853,8 +4858,8 @@ section.education-feature-section.bg-light {
 }
 
 .ab-mv-card p {
-  font-size: 15px;
-  line-height: 1.7;
+  font-size: var(--p-font-size);
+  line-height: 1.65;
   margin: 0;
   font-family: var(--font-plus-jakarta, sans-serif);
 }
@@ -4968,8 +4973,8 @@ section.education-feature-section.bg-light {
 }
 
 .blog-hero-content p {
-  font-size: 19px;
-  line-height: 1.6;
+  font-size: var(--p-font-size);
+  line-height: 1.65;
   color: rgba(255, 255, 255, 0.85);
   margin-bottom: 0;
   font-family: var(--font-plus-jakarta, sans-serif);
@@ -5161,7 +5166,7 @@ section.education-feature-section.bg-light {
 }
 
 .blog-spotlight-desc {
-  font-size: 17px;
+  font-size: var(--p-font-size);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.82);
   margin-bottom: 28px;
@@ -5225,21 +5230,31 @@ section.education-feature-section.bg-light {
 }
 
 .blog-spotlight-img-box {
-  height: 360px;
+  height: auto;
   border-radius: 24px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.blog-spotlight-img-box a {
+  display: block;
+  width: 100%;
+  line-height: 0;
 }
 
 .blog-spotlight-img-box img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+  height: auto;
+  max-height: 440px;
+  object-fit: contain;
+  display: block;
+  transition: opacity 0.3s ease;
 }
 
 .blog-spotlight-card:hover .blog-spotlight-img-box img {
-  transform: scale(1.05);
+  transform: none;
+  opacity: 0.96;
 }
 
 /* 4. Blog Articles Grid */
@@ -5261,7 +5276,7 @@ section.education-feature-section.bg-light {
 }
 
 .blog-section-title-wrap p {
-  font-size: 18px;
+  font-size: var(--p-font-size);
   color: #555555;
   margin: 0;
 }
@@ -5363,7 +5378,7 @@ section.education-feature-section.bg-light {
 }
 
 .roy-blog-card-excerpt {
-  font-size: 15.5px;
+  font-size: var(--p-font-size);
   color: #555555;
   line-height: 1.65;
   margin-bottom: 24px;
@@ -5482,7 +5497,7 @@ section.education-feature-section.bg-light {
 }
 
 .roy-article-lead {
-  font-size: 19px;
+  font-size: var(--p-font-size);
   color: #475569;
   line-height: 1.65;
   margin-bottom: 24px;
@@ -5585,15 +5600,15 @@ section.education-feature-section.bg-light {
 }
 
 .roy-article-body p {
-  font-size: 18.5px;
-  line-height: 1.85;
+  font-size: var(--p-font-size);
+  line-height: 1.8;
   color: #334155;
   margin-bottom: 24px;
   font-family: var(--font-plus-jakarta, sans-serif);
 }
 
 .roy-article-body p.lead {
-  font-size: 22px;
+  font-size: var(--p-font-size);
   line-height: 1.75;
   color: #0f172a;
   font-weight: 500;
@@ -6027,7 +6042,7 @@ section.education-feature-section.bg-light {
 
 .roy-blog-empty-desc {
   color: #64748b;
-  font-size: 16px;
+  font-size: var(--p-font-size);
   max-width: 450px;
   margin: 0 auto 24px auto;
   font-family: var(--font-plus-jakarta, sans-serif);
@@ -6060,11 +6075,11 @@ section.education-feature-section.bg-light {
 }
 
 .roy-blog-bottom-cta p {
-  font-size: 19px;
+  font-size: var(--p-font-size);
   color: rgba(255, 255, 255, 0.85);
   max-width: 700px;
   margin: 0 auto 32px auto;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .roy-blog-bottom-cta-btn {
@@ -6149,7 +6164,7 @@ section.education-feature-section.bg-light {
   }
 
   .blog-spotlight-img-box {
-    height: 260px;
+    height: auto;
   }
 
   .blog-articles-grid {
@@ -6186,7 +6201,7 @@ section.education-feature-section.bg-light {
   }
 
   .blog-hero-content p {
-    font-size: 16px;
+    font-size: var(--p-font-size);
   }
 
   .blog-hero-graphic {
@@ -6236,7 +6251,7 @@ section.education-feature-section.bg-light {
   }
 
   .roy-article-lead {
-    font-size: 17px;
+    font-size: var(--p-font-size);
   }
 
   .roy-article-banner {
@@ -6254,7 +6269,7 @@ section.education-feature-section.bg-light {
 
   .roy-article-body p,
   .roy-article-body li {
-    font-size: 16px;
+    font-size: var(--p-font-size);
   }
 
   .roy-article-tags-share {
@@ -6274,6 +6289,200 @@ section.education-feature-section.bg-light {
   }
 
   .roy-blog-bottom-cta p {
-    font-size: 16px;
+    font-size: var(--p-font-size);
   }
+}
+
+/* =========================================================
+   GLOBAL FOOTER FAQ ACCORDION SECTION
+   ========================================================= */
+.site-faq-section {
+  position: relative;
+  background: linear-gradient(180deg, #F4FCF9 0%, #EAFFFB 100%);
+  padding: 84px 0 92px;
+  border-top: 1px solid rgba(3, 89, 74, 0.12);
+}
+
+.site-faq-section .container {
+  max-width: 1120px;
+}
+
+.site-faq-header {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 46px;
+}
+
+.site-faq-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #B9FF66;
+  color: var(--primary-dark, #0C2924);
+  font-family: var(--font-plus-jakarta, "Plus Jakarta Sans", sans-serif);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 7px 16px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 18px -6px rgba(185, 255, 102, 0.7);
+}
+
+.site-faq-badge i {
+  color: var(--primary-color, #03594A);
+  font-size: 13px;
+}
+
+.site-faq-section .site-faq-title {
+  font-family: var(--font-soliden, sans-serif);
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 700;
+  color: var(--primary-dark, #0C2924);
+  margin: 0 0 14px;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.site-faq-section .site-faq-subtitle {
+  font-family: var(--font-plus-jakarta, "Plus Jakarta Sans", sans-serif);
+  font-size: var(--p-font-size, 16px);
+  line-height: 1.65;
+  color: var(--text-gray, #555555);
+  margin: 0 auto;
+  max-width: 620px;
+}
+
+.site-faq-list {
+  max-width: 940px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.site-faq-item {
+  background: #FFFFFF;
+  border: 1.5px solid #D5EBE3;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px -12px rgba(12, 41, 36, 0.12);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.site-faq-item:hover {
+  border-color: rgba(3, 89, 74, 0.45);
+}
+
+.site-faq-item.is-open {
+  border-color: var(--primary-color, #03594A);
+  box-shadow: 0 18px 36px -16px rgba(3, 89, 74, 0.2);
+}
+
+.site-faq-section .site-faq-trigger {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+  cursor: pointer;
+  margin: 0;
+  font: inherit;
+  transition: background-color 0.2s ease;
+}
+
+.site-faq-section .site-faq-trigger:hover {
+  background-color: rgba(234, 255, 251, 0.55);
+}
+
+.site-faq-section .site-faq-trigger:focus-visible {
+  outline: 2px solid var(--primary-color, #03594A);
+  outline-offset: -2px;
+}
+
+.site-faq-q-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1;
+}
+
+.site-faq-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #E6F7F2;
+  border: 1px solid rgba(3, 89, 74, 0.14);
+  color: var(--primary-color, #03594A);
+  font-family: var(--font-plus-jakarta, "Plus Jakarta Sans", sans-serif);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.site-faq-item.is-open .site-faq-num {
+  background: var(--primary-color, #03594A);
+  border-color: var(--primary-color, #03594A);
+  color: #B9FF66;
+}
+
+.site-faq-q-text {
+  font-family: var(--font-plus-jakarta, "Plus Jakarta Sans", sans-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--primary-dark, #0C2924);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.site-faq-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #F1F8F5;
+  border: 1px solid #D5EBE3;
+  color: var(--primary-dark, #0C2924);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.site-faq-item.is-open .site-faq-icon {
+  transform: rotate(45deg);
+  background: #B9FF66;
+  border-color: #A4EC52;
+  color: var(--primary-dark, #0C2924);
+}
+
+.site-faq-answer {
+  padding: 2px 26px 24px 78px;
+}
+
+.site-faq-answer p {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px dashed #DCECE6;
+  font-family: var(--font-plus-jakarta, "Plus Jakarta Sans", sans-serif);
+  font-size: var(--p-font-size, 16px);
+  line-height: 1.72;
+  color: var(--text-gray, #555555);
 }

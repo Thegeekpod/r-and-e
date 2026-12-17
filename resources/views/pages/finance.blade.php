@@ -173,7 +173,7 @@
 
     .edge-net-lead-desc {
         font-family: var(--font-plus-jakarta);
-        font-size: 15.5px;
+        font-size: var(--p-font-size, 16px);
         line-height: 1.65;
         color: #475569;
         max-width: 720px;
@@ -252,8 +252,8 @@
 
     .edge-card-desc {
         font-family: var(--font-plus-jakarta);
-        font-size: 14px;
-        line-height: 1.6;
+        font-size: var(--p-font-size, 16px);
+        line-height: 1.65;
         margin-bottom: 20px;
     }
 

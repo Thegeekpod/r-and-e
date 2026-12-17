@@ -165,6 +165,10 @@ body {
     /* ==========================================
        3. TYPOGRAPHY SYSTEM
        ========================================== */
+    :root {
+        --p-font-size: 15px;
+    }
+
     h1,
     .hero-title {
         font-size: 28px;
@@ -182,8 +186,8 @@ body {
     }
 
     p {
-        font-size: 15px;
-        line-height: 1.5;
+        font-size: var(--p-font-size, 15px);
+        line-height: 1.6;
     }
 
     li {
@@ -212,9 +216,9 @@ body {
     }
 
     .hero-subtitle {
-        font-size: 15px;
+        font-size: var(--p-font-size, 15px);
         margin-top: 8px;
-        line-height: 1.5;
+        line-height: 1.6;
         opacity: 0.85;
     }
 
@@ -328,7 +332,7 @@ body {
     }
 
     .section-header p {
-        font-size: 15px;
+        font-size: var(--p-font-size, 15px);
         opacity: 0.8;
     }
 
@@ -395,7 +399,7 @@ body {
     }
 
     .taxation-header p {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         margin-bottom: 20px;
         opacity: 0.8;
     }
@@ -424,7 +428,7 @@ body {
     }
 
     .taxation-card-content p {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         max-width: 100%;
         margin-bottom: 20px;
         opacity: 0.9;
@@ -497,7 +501,7 @@ body {
     }
 
     .ask-card p {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         margin-bottom: 16px;
         opacity: 0.8;
     }
@@ -526,7 +530,7 @@ body {
     }
 
     .education-header p {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         margin-bottom: 20px;
         opacity: 0.8;
     }
@@ -557,7 +561,7 @@ body {
     }
 
     .edu-feature-card-content p {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         margin-bottom: 18px;
     }
 
@@ -767,7 +771,7 @@ body {
     }
 
     .clients-subtext {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
     }
 
     .client-logo-item {
@@ -982,8 +986,8 @@ body {
     }
 
     .services-header p {
-        font-size: 15px;
-        line-height: 1.4;
+        font-size: var(--p-font-size, 15px);
+        line-height: 1.5;
         color: #555555;
         text-align: left;
     }
@@ -1061,8 +1065,8 @@ body {
 
     .service-content p,
     .service-row.inverted .service-content p {
-        font-size: 15px;
-        line-height: 1.5;
+        font-size: var(--p-font-size, 15px);
+        line-height: 1.6;
         margin-bottom: 14px;
         text-align: left;
         width: 100%;
@@ -1167,7 +1171,7 @@ body {
 
     .additional-header-banner p {
         padding: 0;
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
     }
 
     .additional-content-grid {
@@ -1191,8 +1195,8 @@ body {
     }
 
     .additional-card p {
-        font-size: 13px;
-        line-height: 1.4;
+        font-size: var(--p-font-size, 15px);
+        line-height: 1.55;
     }
 
     .card-ce-v2 {
@@ -1240,7 +1244,7 @@ body {
     }
 
     .service-content p {
-        font-size: 16px;
+        font-size: var(--p-font-size, 16px);
     }
 
     .service-content ul li {
@@ -1475,11 +1479,11 @@ body {
     }
 
     .student-support-content p {
-        font-size: 15px;
+        font-size: var(--p-font-size, 15px);
     }
 
     .institution-support-content p {
-        font-size: 15px;
+        font-size: var(--p-font-size, 15px);
     }
 
     /* -- Admission Journey -- */
@@ -1572,7 +1576,7 @@ body {
     }
 
     .prog-card-body p {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
     }
 
     .prog-arrow-btn {
@@ -1606,7 +1610,7 @@ body {
     }
 
     .why-diff-content p {
-        font-size: 15px;
+        font-size: var(--p-font-size, 15px);
         line-height: 1.6;
     }
 
@@ -1796,7 +1800,7 @@ body {
     }
 
     .why-pathik-note p {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
     }
 
     /* -- Integrated Ecosystem Card -- */
@@ -1845,7 +1849,7 @@ body {
     }
 
     .expertise-content p {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         margin-bottom: 20px;
     }
 
@@ -1884,8 +1888,8 @@ body {
     }
 
     .contact-hero-subtitle {
-        font-size: 14px;
-        line-height: 1.55;
+        font-size: var(--p-font-size, 15px);
+        line-height: 1.6;
         text-align: left;
         max-width: 100%;
     }
@@ -1983,7 +1987,7 @@ body {
     }
 
     .contact-form-box .form-intro {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         margin-bottom: 24px;
     }
 
@@ -2120,7 +2124,7 @@ body {
     }
 
     .edgehire-text p {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         line-height: 1.6;
         margin-bottom: 14px;
     }
@@ -2141,7 +2145,7 @@ body {
     }
 
     .view-jobs-subtitle {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         margin-bottom: 24px;
     }
 
@@ -2203,8 +2207,8 @@ body {
     }
 
     .job-card-desc {
-        font-size: 13px;
-        line-height: 1.5;
+        font-size: var(--p-font-size, 15px);
+        line-height: 1.55;
     }
 
     .job-card-btn {
@@ -2229,7 +2233,7 @@ body {
     }
 
     .placement .why-trust-us-section p {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         width: 100%;
         margin-bottom: 24px;
         text-align: left !important;
@@ -2273,8 +2277,8 @@ body {
     }
 
     .placement-verticals-section .vertical-item-desc {
-        font-size: 14px !important;
-        line-height: 1.5;
+        font-size: var(--p-font-size, 15px) !important;
+        line-height: 1.55;
         margin-bottom: 12px;
     }
 
@@ -2351,7 +2355,7 @@ body {
     }
 
     .placement-vision-desc {
-        font-size: 14px !important;
+        font-size: var(--p-font-size, 15px) !important;
         line-height: 1.55;
         margin-bottom: 20px;
     }
@@ -2382,8 +2386,8 @@ body {
     }
 
     .promise-right p {
-        font-size: 15px !important;
-        line-height: 1.5;
+        font-size: var(--p-font-size, 15px) !important;
+        line-height: 1.55;
         text-align: center;
     }
 
@@ -2449,7 +2453,7 @@ body {
     }
 
     .job-card-body-text {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         line-height: 1.7;
     }
 
@@ -2464,7 +2468,7 @@ body {
     }
 
     .apply-card-subtitle {
-        font-size: 13px;
+        font-size: var(--p-font-size, 15px);
     }
 
     .job-two-col-grid,
@@ -2567,7 +2571,7 @@ body {
     }
 
     .ab-hero-lead {
-        font-size: 15px !important;
+        font-size: var(--p-font-size, 15px) !important;
     }
 
     .ab-hero-btns {
@@ -2604,5 +2608,49 @@ body {
     .ab-highlight-box {
         padding: 28px 20px !important;
         border-radius: 20px !important;
+    }
+
+    /* Global Footer FAQ Responsive */
+    .site-faq-section {
+        padding: 52px 0 60px;
+    }
+
+    .site-faq-header {
+        margin-bottom: 30px;
+    }
+
+    .site-faq-section .site-faq-trigger {
+        padding: 16px 18px;
+        gap: 12px;
+    }
+
+    .site-faq-q-wrap {
+        gap: 12px;
+    }
+
+    .site-faq-num {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    .site-faq-q-text {
+        font-size: 15.5px;
+    }
+
+    .site-faq-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+
+    .site-faq-answer {
+        padding: 0 18px 18px 18px;
+    }
+
+    .site-faq-answer p {
+        font-size: var(--p-font-size, 15px);
+        padding-top: 12px;
     }
 }

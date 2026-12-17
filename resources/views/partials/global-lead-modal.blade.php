@@ -381,20 +381,46 @@ document.addEventListener('DOMContentLoaded', function() {
     const btnText = submitBtn.querySelector('.btn-text');
     const btnLoading = submitBtn.querySelector('.btn-loading');
 
+    const POPUP_SEEN_KEY = 'royinfinity_quick_lead_popup_seen';
     let hasTriggeredOnScroll = false;
 
+    function hasSeenPopup() {
+        try {
+            if (window.localStorage && localStorage.getItem(POPUP_SEEN_KEY) === '1') {
+                return true;
+            }
+        } catch (e) {}
+        return document.cookie.split(';').some(function(c) {
+            return c.trim().indexOf(POPUP_SEEN_KEY + '=1') === 0;
+        });
+    }
+
+    function markPopupSeen() {
+        try {
+            if (window.localStorage) {
+                localStorage.setItem(POPUP_SEEN_KEY, '1');
+            }
+        } catch (e) {}
+        document.cookie = POPUP_SEEN_KEY + '=1; path=/; max-age=31536000; SameSite=Lax';
+    }
+
     function showPopup() {
+        markPopupSeen();
         modal.classList.add('is-visible');
         modal.setAttribute('aria-hidden', 'false');
     }
 
     function closePopup() {
+        markPopupSeen();
         modal.classList.remove('is-visible');
         modal.setAttribute('aria-hidden', 'true');
     }
 
     function onScrollTrigger() {
-        if (hasTriggeredOnScroll) return;
+        if (hasTriggeredOnScroll || hasSeenPopup()) {
+            window.removeEventListener('scroll', onScrollTrigger);
+            return;
+        }
 
         const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -411,8 +437,10 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Trigger popup only after visitor scrolls down the page
-    window.addEventListener('scroll', onScrollTrigger, { passive: true });
+    // Trigger popup only once per user after scrolling down the page
+    if (!hasSeenPopup()) {
+        window.addEventListener('scroll', onScrollTrigger, { passive: true });
+    }
 
     // Event listener for close button
     if (closeBtn) {

@@ -38,7 +38,7 @@
     }
 
     .legal-hero-subtitle {
-        font-size: 16.5px;
+        font-size: var(--p-font-size, 16px);
         color: rgba(255, 255, 255, 0.82);
         max-width: 680px;
         margin: 0 auto 18px;
@@ -73,8 +73,8 @@
 
     .legal-rich-content {
         color: #334155;
-        font-size: 15.5px;
-        line-height: 1.8;
+        font-size: var(--p-font-size, 16px);
+        line-height: 1.75;
     }
 
     .legal-rich-content h1,

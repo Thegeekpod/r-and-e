@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageCo
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EdgeNetworkSubmissionController as AdminEdgeNetworkSubmissionController;
 use App\Http\Controllers\Admin\EducationController as AdminEducationController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\FinanceController as AdminFinanceController;
 use App\Http\Controllers\Admin\HomeController as AdminHomeController;
 use App\Http\Controllers\Admin\JobApplicationController as AdminJobApplicationController;
@@ -162,6 +163,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/ask-questions/import', [AdminAskQuestionController::class, 'importCsv'])->name('ask-questions.import');
         Route::post('/ask-questions/{askQuestion}/toggle', [AdminAskQuestionController::class, 'toggle'])->name('ask-questions.toggle');
         Route::resource('ask-questions', AdminAskQuestionController::class)->except(['show']);
+
+        // Footer FAQs Management
+        Route::post('/faqs/settings', [AdminFaqController::class, 'updateSettings'])->name('faqs.settings');
+        Route::post('/faqs/{faq}/toggle', [AdminFaqController::class, 'toggle'])->name('faqs.toggle');
+        Route::resource('faqs', AdminFaqController::class)->except(['show']);
 
         // Quick Leads & Global Popup Leads Management
         Route::get('/quick-leads', [AdminQuickLeadController::class, 'index'])->name('quick-leads.index');

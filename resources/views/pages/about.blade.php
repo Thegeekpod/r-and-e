@@ -147,7 +147,7 @@
 
     .ab-founder-body-text {
         font-family: var(--font-plus-jakarta);
-        font-size: 15px;
+        font-size: var(--p-font-size, 16px);
         color: #475569;
         line-height: 1.7;
         margin-bottom: 20px;

@@ -61,6 +61,10 @@
         @yield('content')
     </main>
 
+    @if(!request()->routeIs('blog.*'))
+        @include('partials.faq-section')
+    @endif
+
     @include('partials.footer')
 
     @include('partials.global-lead-modal')

@@ -436,6 +436,11 @@
                     <i class="fa-solid fa-circle-question text-info"></i> Questions &amp; Answers
                 </a>
             </li>
+            <li class="nav-item">
+                <a href="{{ route('admin.faqs.index') }}" class="nav-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-clipboard-question text-warning"></i> FAQs (Footer Section)
+                </a>
+            </li>
 
             <li class="nav-header">Site Configuration</li>
             <li class="nav-item">

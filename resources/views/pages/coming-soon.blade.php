@@ -19,7 +19,7 @@
                 {{ $pageTitle ?? 'Page' }} is <span style="color: #B9FF66;">Coming Soon</span>
             </h1>
 
-            <p style="font-size: 19px; line-height: 1.6; color: rgba(255, 255, 255, 0.85); margin-bottom: 35px;">
+            <p style="font-size: var(--p-font-size, 16px); line-height: 1.65; color: rgba(255, 255, 255, 0.85); margin-bottom: 35px;">
                 {{ $message ?? 'We are currently crafting something extraordinary for this page. Please check back shortly or explore our active services!' }}
             </p>
 
