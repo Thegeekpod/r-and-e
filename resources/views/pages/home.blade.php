@@ -280,10 +280,9 @@
                                 <div class="testimonial-stars">
                                     @for($i=0; $i<$testimonial->rating; $i++) ★ @endfor
                                 </div>
-                                <p class="testimonial-text" style="flex-grow: 1;">
+                                <p class="testimonial-text">
                                     {{ $testimonial->review }}
                                 </p>
-                                <a href="#" class="read-more">Read More</a>
                                 <div class="testimonial-footer">
                                     <div class="user-info">
                                         <h4>{{ $testimonial->name }}</h4>

@@ -712,14 +712,14 @@ body {
     }
 
     .testimonial-card {
-        padding: 55px 18px 22px;
+        padding: 46px 18px 18px;
         border-radius: 20px;
     }
 
     .testimonial-avatar {
-        width: 75px;
-        height: 75px;
-        top: -38px;
+        width: 70px;
+        height: 70px;
+        top: -35px;
         left: 18px;
         border-width: 3px;
     }
@@ -727,22 +727,17 @@ body {
     .testimonial-stars {
         text-align: left;
         font-size: 16px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
     }
 
     .testimonial-text {
-        font-size: 14px;
+        font-size: var(--p-font-size, 15px);
         line-height: 1.55;
-        margin-bottom: 12px;
-    }
-
-    .read-more {
-        font-size: 13px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
     }
 
     .testimonial-footer {
-        padding-top: 14px;
+        padding-top: 12px;
     }
 
     .user-info h4 {
