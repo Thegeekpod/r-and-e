@@ -294,7 +294,6 @@
                         </div>
                     @endforeach
                 </div>
-                <div class="swiper-pagination testimonials-pagination"></div>
             </div>
         </div>
     </div>
@@ -404,10 +403,6 @@
                 autoplay: {
                     delay: 4000,
                     disableOnInteraction: false,
-                },
-                pagination: {
-                    el: '.testimonials-pagination',
-                    clickable: true,
                 },
                 breakpoints: {
                     769: {
