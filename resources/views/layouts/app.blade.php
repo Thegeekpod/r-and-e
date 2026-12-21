@@ -45,13 +45,20 @@
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     @stack('styles')
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KWWZJKMD"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5BTBST7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KZBGWCRC"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
 <meta name="google-site-verification" content="Hhi4TiQcBshRfUMy1KECVmR350Yth7Kr5I2Wq68UxJE" />
+
 </head>
 
 <body>
