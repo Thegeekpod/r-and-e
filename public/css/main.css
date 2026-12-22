@@ -4,8 +4,19 @@
   font-weight: normal;
   font-style: normal;
   font-display: swap;
-  /* Exclude digits 0-9 (U+0030-0039) which carry a trial-font "EB" box glyph, so digits fall back to Plus Jakarta Sans */
+  /* Exclude digits 0-9 (U+0030-0039) which carry a trial-font "EB" box glyph */
   unicode-range: U+0000-002F, U+003A-10FFFF;
+}
+
+@font-face {
+  font-family: 'Soliden Digits';
+  src: url('PlusJakartaSans[wght].ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  /* Match Plus Jakarta Sans digit cap-height (0.745) to Soliden Trial cap-height (0.650) */
+  unicode-range: U+0030-0039;
+  size-adjust: 86%;
 }
 
 @font-face {
@@ -36,7 +47,7 @@
   --chart-bar-3: #87c24f;
 
   --font-plus-jakarta: 'Plus Jakarta Sans', sans-serif;
-  --font-soliden: 'Soliden Trial', 'Plus Jakarta Sans', sans-serif;
+  --font-soliden: 'Soliden Trial', 'Soliden Digits', 'Plus Jakarta Sans', sans-serif;
   --p-font-size: 18px;
 }
 
