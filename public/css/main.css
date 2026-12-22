@@ -4,6 +4,8 @@
   font-weight: normal;
   font-style: normal;
   font-display: swap;
+  /* Exclude digits 0-9 (U+0030-0039) which carry a trial-font "EB" box glyph, so digits fall back to Plus Jakarta Sans */
+  unicode-range: U+0000-002F, U+003A-10FFFF;
 }
 
 @font-face {
@@ -34,7 +36,7 @@
   --chart-bar-3: #87c24f;
 
   --font-plus-jakarta: 'Plus Jakarta Sans', sans-serif;
-  --font-soliden: 'Soliden Trial', sans-serif;
+  --font-soliden: 'Soliden Trial', 'Plus Jakarta Sans', sans-serif;
   --p-font-size: 18px;
 }
 
@@ -148,6 +150,24 @@ img {
 
 .main-nav {
   margin-left: auto;
+}
+
+.mobile-nav-toggle {
+  display: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 20px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .main-nav ul {

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     
     {{-- Dynamic SEO Title --}}
     <title>{{ !empty($seoData?->meta_title) ? $seoData->meta_title : ($__env->yieldContent('title') ?: ($settings['site_title'] ?? 'Roy Infinity Edge Consulting | Finance, Education, Placement')) }}</title>

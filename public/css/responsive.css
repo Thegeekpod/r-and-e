@@ -84,41 +84,34 @@ body {
         z-index: 1001;
     }
 
-    .main-nav::before {
-        content: "\f0c9";
-        font-family: "Font Awesome 6 Free";
-        font-weight: 900;
-        font-size: 22px;
-        color: #ffffff;
-        display: block;
-        cursor: pointer;
-        padding: 10px;
-        transition: transform 0.3s ease, color 0.3s ease;
+    .mobile-nav-toggle {
+        display: inline-flex;
     }
 
-    .main-nav.active::before {
-        content: "\f00d";
-        transform: rotate(90deg);
+    .main-nav.active .mobile-nav-toggle {
         color: var(--btn-gold);
+        border-color: var(--btn-gold);
+        background: rgba(255, 255, 255, 0.08);
     }
 
     .main-nav ul {
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: 50px;
+        top: 52px;
         right: 0;
         background: #0C2924;
         border: 1.5px solid #03594A;
-        width: 250px;
+        width: min(260px, calc(100vw - 32px));
         border-radius: 14px;
-        padding: 20px;
-        gap: 12px;
+        padding: 18px;
+        gap: 10px;
         box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
         opacity: 0;
         transform: translateY(-10px);
         pointer-events: none;
-        transition: opacity 0.3s ease, transform 0.3s ease;
+        visibility: hidden;
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
         z-index: 1000;
     }
 
@@ -126,6 +119,7 @@ body {
         opacity: 1;
         transform: translateY(0);
         pointer-events: auto;
+        visibility: visible;
     }
 
     .main-nav ul li {
@@ -456,7 +450,7 @@ body {
         height: 220px;
         position: relative;
         display: flex;
-        justify-content: flex-end;
+        justify-content: center;
         align-items: flex-end;
         overflow: hidden;
     }
@@ -464,10 +458,23 @@ body {
     .taxation-card-image img {
         position: relative;
         height: 220px;
-        right: 13%;
+        max-width: 100%;
+        right: auto;
         bottom: auto;
         margin: 0;
         object-fit: contain;
+    }
+
+    .taxation-card-image .animate {
+        position: absolute !important;
+        right: 8%;
+        bottom: 0;
+        height: 190px !important;
+        width: auto;
+        max-width: 85%;
+        left: auto !important;
+        z-index: 1;
+        pointer-events: none;
     }
 
 
@@ -583,13 +590,13 @@ body {
         margin-bottom: 20px;
     }
 
-    /* Reset absolute positioning from desktop and make image full-width */
+    /* Reset absolute positioning from desktop and make image fit cleanly */
     .edu-feature-card-image {
         position: relative;
         width: 100%;
         height: 240px;
         display: flex;
-        justify-content: flex-end;
+        justify-content: center;
         align-items: flex-end;
         order: 3;
         overflow: hidden;
@@ -599,25 +606,24 @@ body {
         position: relative;
         left: auto;
         bottom: auto;
-        right: 25%;
+        right: auto;
         height: 240px;
         width: auto;
+        max-width: 100%;
         object-fit: contain;
         display: block;
     }
 
     .edu-feature-card-image .animate {
-        left: 62%;
-        top: 19px;
-    }
-
-    .animate {
-        z-index: 999;
-        position: relative !important;
-        object-fit: contain !important;
-        height: 200px !important;
-        left: 49%;
-        top: 0px;
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%);
+        top: 12px;
+        height: 190px !important;
+        width: auto;
+        max-width: 90%;
+        z-index: 1;
+        pointer-events: none;
     }
 
 
@@ -2246,7 +2252,7 @@ body {
 
     /* -- Our Business Verticals Section -- */
     .placement-verticals-section {
-        padding: 40px 0 00px !important;
+        padding: 40px 0 32px !important;
     }
 
     .placement-verticals-section .verticals-main-title {
@@ -2668,5 +2674,642 @@ body {
 
     .back-to-top-btn i {
         font-size: 14px;
+    }
+}
+
+/* ==========================================================================
+   SMALL LAPTOPS & TABLETS (≤ 1200px & ≤ 991px) — PREVENT COLLISIONS
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 28px;
+    }
+
+    .logo-wrapper {
+        left: 28px;
+        width: 175px;
+        height: 114px;
+    }
+
+    .brand-logo {
+        max-width: 145px;
+    }
+
+    .main-nav ul {
+        gap: 18px;
+    }
+
+    .main-nav a {
+        font-size: 15px;
+    }
+
+    .btn-contact {
+        padding: 10px 20px;
+    }
+
+    .hero-title,
+    h1 {
+        font-size: clamp(32px, 4.4vw, 54px);
+    }
+
+    h2 {
+        font-size: clamp(26px, 3.6vw, 44px);
+    }
+
+    .btn {
+        min-width: 190px;
+        font-size: 17px;
+        padding: 12px 22px;
+    }
+
+    .taxation-card {
+        padding: 40px 0 0 48px;
+    }
+
+    .taxation-card-content h2 {
+        font-size: 40px;
+    }
+
+    .edu-feature-card {
+        padding: 40px 48px 40px 0;
+    }
+
+    .brochure-card {
+        right: 28px;
+    }
+}
+
+@media (max-width: 991px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden !important;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    main,
+    section,
+    header,
+    footer {
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    /* Keep grid/flex children from pushing tracks beyond viewport on iOS Safari */
+    .services-cards > *,
+    .testimonials-grid > *,
+    .footer-grid > *,
+    .intro-top-grid > *,
+    .additional-content-grid > *,
+    .contact-hub-grid > *,
+    .contact-main-grid > *,
+    .contact-form-row > *,
+    .ab-grid-2 > *,
+    .ab-grid-3 > *,
+    .ab-grid-4 > *,
+    .about-stats-grid > *,
+    .about-story-grid > *,
+    .about-mv-grid > *,
+    .jobs-grid > *,
+    .job-two-col-grid > *,
+    .job-form-grid-2 > *,
+    .job-form-grid-3 > *,
+    .placement-verticals-section .vertical-block-grid > *,
+    .brand-promise-card > *,
+    .why-trust-grid > *,
+    .academic-prog-grid > *,
+    .programme-cards-grid > *,
+    .inst-support-cards-grid > *,
+    .blog-spotlight-card > *,
+    .blog-articles-grid > *,
+    .roy-article-layout > * {
+        min-width: 0;
+    }
+
+    /* Header hamburger menu on iPads & tablets (769px - 991px) too */
+    .main-header {
+        height: 76px;
+        overflow: visible;
+    }
+
+    .header-container {
+        padding: 0 22px;
+    }
+
+    .logo-wrapper {
+        left: 22px;
+        height: 94px;
+        width: 136px;
+        border-radius: 0 0 16px 16px;
+    }
+
+    .brand-logo {
+        max-width: 102px;
+    }
+
+    .main-nav {
+        margin-left: auto;
+        position: relative;
+        z-index: 1001;
+    }
+
+    .mobile-nav-toggle {
+        display: inline-flex;
+    }
+
+    .main-nav.active .mobile-nav-toggle {
+        color: var(--btn-gold);
+        border-color: var(--btn-gold);
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .main-nav ul {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 54px;
+        right: 0;
+        background: #0C2924;
+        border: 1.5px solid #03594A;
+        width: min(270px, calc(100vw - 32px));
+        border-radius: 14px;
+        padding: 18px;
+        gap: 10px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        visibility: hidden;
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+        z-index: 1000;
+    }
+
+    .main-nav.active ul {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+        visibility: visible;
+    }
+
+    .main-nav ul li {
+        margin: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .main-nav ul li a {
+        display: block;
+        padding: 10px;
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    /* Stack tablet layouts cleanly between 769px and 991px */
+    .hero-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 28px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        padding-top: 24px;
+    }
+
+    .hero-visuals {
+        width: 100%;
+    }
+
+    .circle-arrow-img,
+    .hero-arrow {
+        display: none;
+    }
+
+    .services-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+
+    .taxation-card,
+    .edu-feature-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 34px 28px 0;
+        min-height: auto;
+        overflow: hidden;
+        gap: 20px;
+    }
+
+    .taxation-card-content,
+    .edu-feature-card-content {
+        padding: 0;
+        width: 100%;
+        text-align: left;
+    }
+
+    .edu-feature-card-content .hero-card-actions {
+        justify-content: flex-start;
+    }
+
+    .taxation-card-image,
+    .edu-feature-card-image {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        overflow: hidden;
+    }
+
+    .taxation-card-image img,
+    .edu-feature-card-image img {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        height: 290px;
+        width: auto;
+        object-fit: contain;
+        z-index: 2;
+    }
+
+    .taxation-card-image .animate,
+    .edu-feature-card-image .animate {
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%);
+        bottom: 0;
+        height: 240px !important;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .brochure-card {
+        position: static;
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        text-align: left;
+    }
+
+    .queries-flex {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .queries-right {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .ask-card {
+        max-width: 100%;
+    }
+
+    .cta-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 32px 28px;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+    }
+
+    /* Subpages tablet collapse (769px - 991px) */
+    .intro-visual-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .intro-img-left-wrapper,
+    .intro-img-right-wrapper {
+        width: 100%;
+    }
+
+    .intro-top-grid,
+    .additional-content-grid,
+    .contact-hub-grid,
+    .contact-main-grid,
+    .ab-grid-2,
+    .ab-grid-3,
+    .ab-grid-4,
+    .job-two-col-grid,
+    .job-form-grid-3,
+    .job-form-grid-2,
+    .jobs-grid,
+    .why-trust-grid,
+    .brand-promise-card,
+    .academic-prog-grid,
+    .commitment-card,
+    .integrated-ecosystem-card,
+    .programme-cards-grid,
+    .inst-support-cards-grid,
+    .placement-verticals-section .vertical-block-grid,
+    .placement-verticals-section .vertical-block-grid.reverse-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .jobs-search-bar {
+        flex-wrap: wrap;
+        border-radius: 20px;
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .jobs-search-field {
+        flex: 1 1 calc(50% - 12px);
+        min-width: 200px;
+    }
+
+    .jobs-search-divider {
+        display: none;
+    }
+
+    .jobs-search-btn {
+        width: 100%;
+    }
+
+    .edgehire-content-row {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .biz-connector-top-desktop,
+    .biz-connector-bottom-desktop,
+    .student-connector-svg-container,
+    .institution-connector-svg-container,
+    .promise-divider,
+    .ab-stat-divider {
+        display: none !important;
+    }
+
+    .biz-detail-cards-row,
+    .biz-sub-cards-row,
+    .student-support-card,
+    .institution-support-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   IPHONE & MOBILE DEVICE POLISH (≤ 768px & ≤ 430px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Prevent iOS Safari auto-zoom when focusing any form input, select, or textarea */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    select,
+    textarea,
+    .contact-custom-form .form-control-input,
+    .contact-custom-form select.form-control-input,
+    .contact-custom-form textarea.form-control-input,
+    .blog-search-field input,
+    .jobs-search-field input,
+    .jobs-search-field select,
+    .job-form-control,
+    .job-form-select,
+    .job-form-textarea,
+    .input-wrapper input,
+    .ask-modal-input {
+        font-size: 16px !important;
+    }
+
+    /* Smooth touch interactions on iOS Safari */
+    a,
+    button,
+    summary,
+    [role="button"] {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    /* Header respects notch/safe-area and avoids overflowing on narrow phones */
+    .main-header {
+        overflow: visible;
+        padding-left: env(safe-area-inset-left, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    /* Make multi-col grids consistently single-column on iPhone */
+    .services-cards,
+    .footer-grid,
+    .testimonials-grid,
+    .contact-hub-grid,
+    .contact-main-grid,
+    .contact-form-row,
+    .ab-grid-2,
+    .ab-grid-3,
+    .ab-grid-4,
+    .jobs-grid,
+    .job-two-col-grid,
+    .job-form-grid-2,
+    .job-form-grid-3,
+    .blog-spotlight-card,
+    .blog-articles-grid,
+    .roy-article-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Contact helpline rows wrap cleanly on narrow 360px-390px iPhones */
+    .contact-phone-row {
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        align-items: center;
+    }
+
+    .contact-phone-row .phone-dept-number {
+        margin-left: auto;
+    }
+
+    .contact-side-card {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .contact-side-body {
+        min-width: 0;
+        word-break: break-word;
+    }
+
+    /* About & Hero buttons full width friendly on phones */
+    .hero-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        min-width: 0;
+        padding: 12px 10px;
+        font-size: 13.5px;
+    }
+
+    .hero-card-actions,
+    .edu-feature-card-content .hero-card-actions {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .btn-learn-more,
+    .btn-dark-outline,
+    .btn-download-brochure {
+        margin-bottom: 0;
+    }
+
+    /* Brochure card inside Education hero fits 375px nicely */
+    .brochure-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 16px 0 22px !important;
+    }
+
+    /* CTA Banner wraps smoothly */
+    .cta-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 28px 20px;
+        border-radius: 22px;
+    }
+
+    .cta-title {
+        font-size: 24px;
+        line-height: 1.25;
+    }
+
+    .btn-get-started {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 22px;
+        font-size: 16px;
+    }
+
+    /* Blog search bar & category pills on iPhone */
+    .blog-search-bar {
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 6px 6px 6px 14px;
+    }
+
+    .blog-search-field {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .blog-search-btn-round {
+        flex-shrink: 0;
+        padding: 10px 16px;
+    }
+
+    .blog-category-tabs {
+        gap: 8px;
+    }
+
+    .blog-tab-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .blog-spotlight-card {
+        padding: 26px 20px !important;
+        border-radius: 24px !important;
+        gap: 24px !important;
+    }
+
+    /* Legal & 404 mobile button polish */
+    .legal-footer-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .legal-nav-link {
+        justify-content: center;
+    }
+
+    /* Respect iPhone bottom home indicator safe-area on floating UI */
+    .back-to-top-btn {
+        right: max(16px, env(safe-area-inset-right, 16px));
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .roy-lead-modal,
+    .ask-modal-box {
+        max-height: 90dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Responsive HTML tables (if any in blog articles or legal content) */
+    .roy-article-body table,
+    .legal-rich-content table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (max-width: 430px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .logo-wrapper {
+        left: 16px;
+        width: 112px;
+        height: 82px;
+    }
+
+    .brand-logo {
+        max-width: 80px;
+    }
+
+    .hero-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-card-actions .btn-learn-more,
+    .hero-card-actions .btn-dark-outline,
+    .hero-card-actions .btn-download-brochure {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .about-stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .roy-blog-bottom-cta {
+        padding: 36px 20px;
+        border-radius: 24px;
+    }
+
+    .blog-search-bar {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 20px;
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .blog-search-btn-round {
+        width: 100%;
+        padding: 11px 16px;
     }
 }
